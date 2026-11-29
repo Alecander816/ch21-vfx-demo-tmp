@@ -14,8 +14,12 @@ import {on} from './live_hooks3127.js';
 import {t} from './t158.js';
 
 export const ENABLED_KEY='fc156.cues_ch22.enabled';
-export const ART='/art/cues_ch22/';
-export const PLAYER='/vendor/lottie-web/lottie_light.min.js';
+// Resolve from this module so a review page on GitHub Project Pages (a subdirectory) still finds the art,
+// CSS and lottie player.  Root-absolute /art and /features URLs 404 there and the still banner vanishes.
+const BASE=new URL('../', import.meta.url);
+export const ART=new URL('art/cues_ch22/', BASE).href;
+export const PLAYER=new URL('vendor/lottie-web/lottie_light.min.js', BASE).href;
+export const CSS=new URL('features/cues_ch22.css', BASE).href;
 export const CUES=Object.freeze(['turn_banner']);
 export const TURN_MS=4000;
 
@@ -82,8 +86,9 @@ function animationOf(cue){
 }
 
 // ---- showing a cue ------------------------------------------------------------------------------------------------------
-(()=>{if(typeof document==='undefined'||document.querySelector('link[href="/features/cues_ch22.css"]'))return;
- const link=document.createElement('link');link.rel='stylesheet';link.href='/features/cues_ch22.css';document.head.append(link);})();
+(()=>{if(typeof document==='undefined')return;
+ if([...document.querySelectorAll('link[rel="stylesheet"]')].some(l=>l.href===CSS||(l.getAttribute('href')||'').endsWith('features/cues_ch22.css')))return;
+ const link=document.createElement('link');link.rel='stylesheet';link.href=CSS;document.head.append(link);})();
 const live=new Map();   // cue -> {node, anim, anchor}
 function still(cue){const img=el('img',null,'ch22-art');img.src=ART+cue+'.svg';img.alt='';img.setAttribute('aria-hidden','true');return img;}
 function place(node,anchor){
@@ -106,7 +111,7 @@ function trackPlace(){
 export async function show(cue,{text='',anchor=null,dismiss=null,loop=true}={}){
  if(!CUES.includes(cue))throw new Error('unknown cue');
  hide(cue);
- const node=el('div',null,'ch22-cue');node.classList.add('ch22-'+cue);node.dataset.cue=cue;
+ const node=el('div',null,'ch22-cue');node.classList.add('ch22-'+cue);node.dataset.cue=cue;node.style.position='fixed';node.style.zIndex='60';
  const art=el('div',null,'ch22-art-box');node.append(art);
  if(text)node.append(el('span',text,'ch22-text'));
  if(cue==='turn_banner')node.setAttribute('aria-hidden','true');
@@ -123,7 +128,10 @@ export async function show(cue,{text='',anchor=null,dismiss=null,loop=true}={}){
    mode='animated';
   }catch(e){console.warn('cue ch22',cue,e?.message||e);}
  }
- if(mode==='still')art.append(still(cue));
+ if(mode==='still'){
+  const img=still(cue);art.append(img);
+  if(!img.complete)img.addEventListener('load',()=>place(node,at),{once:true});
+ }
  node.dataset.mode=mode;
  place(node,at);
  if(at)trackPlace();
