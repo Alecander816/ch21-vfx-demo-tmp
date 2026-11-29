@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CH26 A/B listen — Wave 2 review</title>
+  <link rel="stylesheet" href="review.css">
+  
+</head>
+<body class="">
+  <header class="review-bar">
+    <p class="crumb"><a href="index.html">Wave 2 review</a></p>
+    <h1>CH26 dice foley (blind A/B)</h1>
+    <p class="lede">Six pairs of the same seeded throw, rendered twice. For each pair, play A and B (order is shuffled on this visit) and say which sounds more like real dice, or tie. The answer key is not in this page.</p>
+    <div class="lookfor">
+      <h2>What to look for</h2>
+      <ul><li>Listen on speakers or headphones, at a comfortable level.</li><li>For every clip choose A, B, or tie — which sounds more like real dice on felt.</li><li>When all six are chosen, copy the result string and paste it back in the chat. We will map the labels to the two engines on our side.</li></ul>
+      <p class="setting">This foley is not yet wired into the live table. The player page’s policy currently blocks WebAssembly, so phones would keep the existing dice sounds until you decide otherwise. Desktop CPU on the written tests was well under the bar; a real-phone CPU check is still pending.</p>
+    </div>
+  </header>
+  <main>
+    
+<div id="clips" class="cards"></div>
+<p class="setting" style="margin-top:1.2rem">Result to paste back</p>
+<textarea class="result-box" id="result" readonly rows="10" spellcheck="false"></textarea>
+<div class="controls">
+  <button type="button" id="copy">Copy result</button>
+  <span class="status" id="copy-status"></span>
+</div>
+
+  </main>
+  <script type="module" src="ch26.js"></script>
+</body>
+</html>

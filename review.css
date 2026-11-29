@@ -1,0 +1,55 @@
+/* Shared chrome for the temporary Wave 2 look/listen review pages. */
+:root{--bg:#10141c;--ink:#f3efe6;--muted:#b7b0a3;--line:#2a2e38;--accent:#e8b86d;--card:#1a2030;--btn:#1c2230;--ok:#7ad6a6;--danger:#e08a8a;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+a{color:var(--accent)}
+.review-bar{background:#12141a;border-bottom:1px solid var(--line);padding:.8rem 1.1rem 1rem}
+.crumb{margin:0 0 .35rem;font-size:.85rem;color:var(--muted)}
+.crumb a{color:var(--muted)}
+h1{font-size:1.35rem;margin:0 0 .35rem;font-weight:650}
+.lede,.lookfor,.setting,main p,main li{color:var(--ink)}
+.lookfor{margin:.7rem 0 0;padding:.7rem .85rem;background:var(--card);border:1px solid var(--line);border-radius:.5rem;max-width:52rem}
+.lookfor h2{font-size:.95rem;margin:0 0 .3rem;color:var(--accent)}
+.lookfor p,.lookfor li{margin:.25rem 0;color:var(--muted)}
+.setting{margin:.45rem 0 0;font-weight:600;color:var(--ink)}
+main{padding:1rem 1.1rem 2.5rem;max-width:70rem}
+.controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 1rem}
+button,.toggle{appearance:none;border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:.45rem;padding:.45rem .75rem;font:inherit;cursor:pointer}
+button:hover,.toggle:hover{border-color:var(--accent)}
+button[aria-pressed="true"],button.playing{outline:2px solid var(--accent)}
+.toggle{display:inline-flex;align-items:center;gap:.35rem}
+.note{color:var(--muted);font-size:.9rem}
+.cards{display:grid;gap:1rem}
+.status{min-height:1.3em;color:var(--accent)}
+.status[data-state="err"]{color:var(--danger)}
+.index-list{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.75rem}
+.index-list a.card{display:block;padding:.85rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:.55rem;text-decoration:none;color:inherit}
+.index-list a.card:hover{border-color:var(--accent)}
+.index-list h2{margin:0 0 .2rem;font-size:1.05rem}
+.index-list p{margin:0;color:var(--muted);font-size:.92rem}
+.badge{display:inline-block;font-size:.75rem;font-weight:650;letter-spacing:.02em;padding:.1rem .4rem;border-radius:.3rem;background:#2a3a2a;color:var(--ok);margin-left:.35rem}
+.badge.pending{background:#3a3220;color:var(--accent)}
+/* CH22 stage */
+.phone-stage{position:relative;width:min(100%,420px);height:640px;margin:0 auto;background:#0b1220;border:8px solid #2a3140;border-radius:28px;overflow:hidden}
+.phone-stage #map{position:absolute;inset:72px 16px 160px;background:
+  linear-gradient(#1a2030 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg,#1a2030 1px,transparent 1px) 0 0/48px 48px,
+  #151b28;border-radius:8px}
+.phone-stage .dice-tray{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:160px;height:72px;border-radius:12px;background:#16212d;border:1px solid #f4b83680;display:flex;align-items:center;justify-content:center;color:#f8f2e2}
+.token-standin{position:absolute;left:40%;top:42%;width:56px;height:56px;border-radius:50%;background:#7aa2d6;border:3px solid #0b0d12}
+/* CH26 */
+.clip{padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:.6rem}
+.clip h3{margin:0 0 .5rem;font-size:1.05rem}
+.ab-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.choice label{display:inline-flex;gap:.3rem;align-items:center;padding:.35rem .6rem;border:1px solid var(--line);border-radius:.4rem;cursor:pointer}
+.choice input{margin:0}
+.result-box{width:100%;min-height:8rem;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#0b0d12;color:var(--ink);border:1px solid var(--line);border-radius:.45rem;padding:.6rem}
+/* CH27 */
+.flip-row{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:flex-end;margin:1rem 0}
+/* CH23 */
+.ch23-page{color:#f3efe6}
+#sheet-root{max-width:64rem}
+#saved{white-space:pre-wrap;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#0b0d12;border:1px solid var(--line);border-radius:.45rem;padding:.6rem;max-height:16rem;overflow:auto}
+/* CH24 */
+.pdf-frame{width:100%;height:80vh;border:1px solid var(--line);border-radius:.4rem;background:#333}
+.pdf-block{margin:1.25rem 0 2rem}

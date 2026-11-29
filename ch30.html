@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CH30 lessons — Wave 2 review</title>
+  <link rel="stylesheet" href="review.css">
+  <link rel="stylesheet" href="features/primer_ch30.css">
+</head>
+<body class="">
+  <header class="review-bar">
+    <p class="crumb"><a href="index.html">Wave 2 review</a></p>
+    <h1>CH30 two-minute lessons</h1>
+    <p class="lede">Five short lessons for someone who has never played: the dice, a turn, a check, a tiny fight, and what the GM does. This page uses the same lesson copy and runner as the in-app Home card and the send-to-phone flow. Table dice are shown here as words (the live table would also flash its own dice).</p>
+    <div class="lookfor">
+      <h2>What to look for</h2>
+      <ul><li>Is the wording clear and the tone right for a first session?</li><li>Do the rolls, answers and “Next” steps feel like a two-minute lesson?</li><li>Lesson 1 exists for 5e, PF2e, PF1 and 3.5; lessons 2–5 are 5e only so far. Is that enough to ship?</li></ul>
+      <p class="setting">There is no device setting to turn the lessons off; they live on the Home card, and a GM can send one to an admitted player’s phone. Phone timing (goal under 120 seconds) has not been measured on a real phone.</p>
+    </div>
+  </header>
+  <main>
+    
+<div class="controls">
+  <label>Lesson
+    <select id="lesson"></select>
+  </label>
+  <label>Rules
+    <select id="system"></select>
+  </label>
+  <button type="button" id="start">Start lesson</button>
+</div>
+<p class="status" id="status"></p>
+<div id="host"></div>
+
+  </main>
+  <script type="module" src="ch30.js"></script>
+</body>
+</html>

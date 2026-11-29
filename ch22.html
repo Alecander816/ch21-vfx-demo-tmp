@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CH22 cues — Wave 2 review</title>
+  <link rel="stylesheet" href="review.css">
+  
+</head>
+<body class="">
+  <header class="review-bar">
+    <p class="crumb"><a href="index.html">Wave 2 review</a></p>
+    <h1>CH22 first-run cues</h1>
+    <p class="lede">Three small cues for the player’s phone: a “Your turn” banner, a hint to drag a token, and a hint to roll on the dice tray. Still SVGs are used when reduced motion is on.</p>
+    <div class="lookfor">
+      <h2>What to look for</h2>
+      <ul><li>Does the motion feel like a hint, or a distraction?</li><li>Is “Your turn” readable, and does it sit comfortably at the top?</li><li>Do the drag and dice hints point at the right place, with a clear “Got it”?</li><li>With “Show stills” on, do the SVG fallbacks still make sense?</li></ul>
+      <p class="setting">In the app the device setting <code>cues_ch22</code> is <strong>off by default</strong>. First-run hints also show only once per device. This page turns them on so you can replay them. Reduced motion (system or the toggle below) shows the still instead of the animation.</p>
+    </div>
+  </header>
+  <main>
+    
+<div class="controls">
+  <button type="button" id="btn-turn">Your turn</button>
+  <button type="button" id="btn-drag">Drag hint</button>
+  <button type="button" id="btn-dice">Dice-tray hint</button>
+  <label class="toggle"><input type="checkbox" id="stills"> <span>Show stills (reduced motion)</span></label>
+  <button type="button" id="btn-clear">Clear and replay</button>
+</div>
+<p class="status" id="status">Loading…</p>
+<div class="phone-stage" id="stage">
+  <div id="map" data-role="map"><span class="token-standin" aria-hidden="true"></span></div>
+  <div class="dice-tray" data-dice-tray>Dice tray</div>
+</div>
+
+  </main>
+  <script type="module" src="ch22.js"></script>
+</body>
+</html>

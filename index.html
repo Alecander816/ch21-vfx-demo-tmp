@@ -4,29 +4,35 @@
   <meta charset="utf-8">
   <link rel="icon" href="favicon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CH21 effects look — Encounter Studio</title>
-  <link rel="stylesheet" href="showcase.css">
-  <script src="flag.js"></script>
+  <title>Wave 2 review</title>
+  <link rel="stylesheet" href="review.css">
+  
 </head>
-<body class="theme-dark">
-  <header class="bar">
-    <h1>CH21 authored effects</h1>
-    <p class="lede">Large, centred playback of the six spell / aura / crit cues on a short map. This is a look-review page, not the 200-token timing bench (which never started effects in manual mode, and often drew them below the fold).</p>
-    <div class="controls" id="controls">
-      <button type="button" data-fx="fireball">Fireball</button>
-      <button type="button" data-fx="fireball_burst">Burst</button>
-      <button type="button" data-fx="heal">Heal</button>
-      <button type="button" data-fx="crit">Critical hit</button>
-      <button type="button" data-fx="aura">Aura</button>
-      <button type="button" data-fx="ward">Ward</button>
-      <label class="toggle"><input type="checkbox" id="loop"> <span>Loop</span></label>
-      <label class="toggle"><input type="checkbox" id="theme"> <span>Light background</span></label>
-      <button type="button" id="stop">Stop</button>
+<body class="">
+  <header class="review-bar">
+    <p class="crumb"><a href="index.html">Wave 2 review</a></p>
+    <h1>Wave 2 review</h1>
+    <p class="lede">Temporary public pages so you can look at (and listen to) the remaining Wave 2 surfaces in your own browser. These are demo assets only — not the product source. Delete this repository after review.</p>
+    <div class="lookfor">
+      <h2>What to look for</h2>
+      <p>Open each item, try the controls, and tell us what you approve, want changed, or want to leave pending. CH21 is already approved; it stays here as a reference.</p>
+      <p class="setting">Nothing here turns a product setting on for your tables. Notes on each page say whether the in-app setting is off by default.</p>
     </div>
-    <p class="status" id="status">Loading the effect runtime…</p>
   </header>
-  <div id="stage"><div id="viewport"><canvas id="map" data-squares="8" width="800" height="800">Map</canvas></div></div>
-  <p class="note">Temporary review page (demo assets only). <a href="bench.html">Open the 200-token timing bench</a>.</p>
-  <script type="module" src="showcase.js"></script>
+  <main>
+    
+<ul class="index-list">
+  <li><a class="card" href="showcase.html"><h2>CH21 authored effects <span class="badge">Approved</span></h2><p>Six spell / aura / crit cues on a short map. Look approved 29 Nov 2026; phone frame-time numbers are still pending.</p></a></li>
+  <li><a class="card" href="ch22.html"><h2>CH22 first-run cues <span class="badge pending">Look</span></h2><p>Your turn, drag your token, and the dice-tray hint, as they would appear on a phone.</p></a></li>
+  <li><a class="card" href="ch26.html"><h2>CH26 dice foley <span class="badge pending">Listen</span></h2><p>Blind A/B of wood and metal dice on felt. Choose A, B or tie; paste the result back.</p></a></li>
+  <li><a class="card" href="ch27.html"><h2>CH27 card back and flip <span class="badge pending">Look</span></h2><p>The placeholder card back, the 3D flip, and the reduced-motion fade.</p></a></li>
+  <li><a class="card" href="ch30.html"><h2>CH30 two-minute lessons <span class="badge pending">Read</span></h2><p>The five new-player lessons, rendered with the in-app copy and controls.</p></a></li>
+  <li><a class="card" href="ch23.html"><h2>CH23 grid layout editor <span class="badge pending">Try</span></h2><p>Drag and resize sheet blocks on a phone, laptop or print grid, with sample text.</p></a></li>
+  <li><a class="card" href="ch24.html"><h2>CH24 fillable sheet PDFs <span class="badge pending">Try</span></h2><p>The Typst fillable 5e trial (not an in-app editor). Open or download the PDFs and type in the fields.</p></a></li>
+</ul>
+<p class="note">The old 200-token CH21 timing bench is at <a href="bench.html">bench.html</a>.</p>
+
+  </main>
+  
 </body>
 </html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CH27 card flip — Wave 2 review</title>
+  <link rel="stylesheet" href="review.css">
+  <link rel="stylesheet" href="features/deck_flip_ch27.css">
+</head>
+<body class="">
+  <header class="review-bar">
+    <p class="crumb"><a href="index.html">Wave 2 review</a></p>
+    <h1>CH27 card back and flip</h1>
+    <p class="lede">A card draw is as provable as a die roll. This page is the look of the card: the placeholder back, the 3D flip, and the fade used when reduced motion is on. The commit-reveal maths stays in the app.</p>
+    <div class="lookfor">
+      <h2>What to look for</h2>
+      <ul><li>Does the navy striped back feel like a finished back, or should it be replaced with a branded one later?</li><li>Is the 3D flip clear and at a comfortable speed?</li><li>With “Reduced-motion fade” on, does the face simply appear, without a turn?</li></ul>
+      <p class="setting">There is no device setting to turn the flip off; it already follows the system (or app) reduced-motion switch. This page’s toggle only simulates that. The back is still a CSS placeholder pending your art approval.</p>
+    </div>
+  </header>
+  <main>
+    
+<div class="controls">
+  <button type="button" id="flip-all">Flip all</button>
+  <button type="button" id="reset">Reset to the back</button>
+  <label class="toggle"><input type="checkbox" id="reduced"> <span>Reduced-motion fade</span></label>
+</div>
+<p class="status" id="status">Cards start face down. Flip one, or flip all.</p>
+<div class="flip-row" id="row"></div>
+
+  </main>
+  <script type="module" src="ch27.js"></script>
+</body>
+</html>

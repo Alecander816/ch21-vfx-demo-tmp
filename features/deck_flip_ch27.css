@@ -1,0 +1,15 @@
+/* post-3.199-CH CH27: the provable draw's card flip (3D turn; a fade under reduced motion) and its badge.
+   The card back is a neutral placeholder until the owner approves the card-back and flip look (CH27 art approval). */
+.deck-flip-ch27{display:inline-block;width:5.5rem;height:7.7rem;margin:.25rem;perspective:600px}
+.deck-flip-ch27__inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform}
+.deck-flip-ch27__back,.deck-flip-ch27__face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:.4rem;border-radius:.5rem;
+ backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid #7a6a4f;font-size:.8rem;text-align:center;overflow:hidden}
+.deck-flip-ch27__back{background:repeating-linear-gradient(45deg,#2d3a4f 0 6px,#34445c 6px 12px);color:#d9cfb8}
+.deck-flip-ch27__face{background:#fbf7ee;color:#1d1a14;transform:rotateY(180deg)}
+.deck-flip-ch27[data-mode="fade"] .deck-flip-ch27__face{transform:none;opacity:0}
+.deck-flip-ch27[data-mode="fade"] .deck-flip-ch27__back{display:none}
+.deck-proof-ch27-badge{display:inline-block;padding:.1rem .5rem;border-radius:1rem;font-size:.8rem}
+.deck-proof-ch27-badge.is-verified{background:#dff3e3;color:#14532d}
+.deck-proof-ch27-badge.is-unverified{background:#fde2e1;color:#7f1d1d}
+.deck-proof-ch27-player{position:fixed;right:.75rem;bottom:.75rem;max-width:20rem;padding:.6rem;border-radius:.6rem;background:#fff;color:#111;box-shadow:0 2px 12px #0004;z-index:40}
+@media (prefers-reduced-motion: reduce){.deck-flip-ch27__inner{will-change:auto}}

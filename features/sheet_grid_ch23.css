@@ -1,0 +1,18 @@
+/* post-3.199-CH CH23: the grid layout editor (preview) and a sheet laid out on the grid (sheet_grid_ch23.js). */
+.ch23-editor{border:1px solid #f4b83660;border-radius:10px;padding:.75rem;margin:.5rem 0;background:#0e151d}
+.ch23-editor .ch23-title{margin:0 0 .25rem}
+.ch23-help,.ch23-hidden{font-size:.875rem;color:#c9c2b0;margin:.25rem 0}
+.ch23-targets{display:flex;flex-wrap:wrap;gap:.75rem;border:0;padding:0;margin:.5rem 0}
+.ch23-targets label,.ch23-follow{display:inline-flex;align-items:center;gap:.35rem;min-height:44px}
+.ch23-grid-host{margin:.5rem 0}
+.ch23-grid{background:repeating-linear-gradient(#ffffff08 0 1px,transparent 1px 28px);border-radius:6px;min-height:120px}
+.ch23-card{display:flex;flex-direction:column;background:#16212d;border:1px solid #33475c;border-radius:6px;overflow:hidden}
+.ch23-handle{flex:none;font-weight:600;font-size:.875rem;padding:.2rem .4rem;border-top:3px solid #f4b836;cursor:grab;touch-action:none;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch23-body{flex:1 1 auto;min-height:0;padding:.15rem .4rem;font-family:system-ui,sans-serif;font-weight:400;overflow-wrap:break-word;white-space:normal}
+.ch23-item:focus-visible .ch23-card{outline:3px solid #f4b836;outline-offset:1px}
+.ch23-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.ch23-actions button{min-height:44px}
+.bl1-body.ch23-live{display:grid!important;grid-template-columns:repeat(var(--ch23-cols,4),minmax(0,1fr))!important;column-gap:.5rem;row-gap:0;
+ grid-auto-rows:minmax(0,auto);align-items:start}
+.bl1-body.ch23-live>*{min-width:0;margin-bottom:.5rem}

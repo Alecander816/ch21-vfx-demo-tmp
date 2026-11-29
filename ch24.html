@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CH24 fillable PDFs — Wave 2 review</title>
+  <link rel="stylesheet" href="review.css">
+  
+</head>
+<body class="">
+  <header class="review-bar">
+    <p class="crumb"><a href="index.html">Wave 2 review</a></p>
+    <h1>CH24 fillable sheet PDFs</h1>
+    <p class="lede">CH24 is not an in-app editor. It is a Typst 0.15.1 trial: archival, accessible sheet PDFs, plus one fillable D&amp;D 5e page you can type in. This page hosts two fresh fillable PDFs (a pregen with no spell-slot boxes, and a sample caster with slots). Open them in this browser or download them and try the fields in Chrome or Acrobat.</p>
+    <div class="lookfor">
+      <h2>What to look for</h2>
+      <ul><li>Can you find and fill current / temporary hit points, the 15 condition checkboxes, notes, and (on the caster) spell-slot ticks?</li><li>Are the visible labels and tooltips clear?</li><li>Is the page comfortable to read (A4)? Reading-order / screen-reader review is still separate.</li><li>Known caveat: after Chrome/PDFium saves a filled copy, the PDF/A and PDF/UA identification can drop even though the values stay intact. The fresh file claims PDF/UA-1 + PDF/A-3a.</li></ul>
+      <p class="setting">This trial is not yet wired into the live print route (that work lives with BX20 on another branch). There is no device setting. The fillable copy uses PDF/A-3 (because typst-form’s field list is an embedded file, which PDF/A-2 forbids); archival sheets stay PDF/A-2a. The 96-sheet archival matrix on Typst 0.15.1 already met its compile and veraPDF bars in the written tests.</p>
+    </div>
+  </header>
+  <main>
+    
+<section class="pdf-block">
+  <h2>Review pregen (18 fields, no spell slots)</h2>
+  <p class="note">Hit points, temporary hit points, 15 conditions, notes. Pregens in the product do not yet carry spell-slot resources, so this page has no slot boxes. <a href="ch24/pregen-a4-fillable.pdf" download>Download PDF</a></p>
+  <iframe class="pdf-frame" title="Fillable pregen sheet" src="ch24/pregen-a4-fillable.pdf"></iframe>
+</section>
+<section class="pdf-block">
+  <h2>Sample caster (24 fields, including spell slots)</h2>
+  <p class="note">The same fields, plus level 1 and 2 slot ticks. One level-1 slot starts used; Poisoned starts ticked. <a href="ch24/sample-caster-a4-fillable.pdf" download>Download PDF</a></p>
+  <iframe class="pdf-frame" title="Fillable sample caster sheet" src="ch24/sample-caster-a4-fillable.pdf"></iframe>
+</section>
+
+  </main>
+  
+</body>
+</html>

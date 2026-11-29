@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CH23 grid editor — Wave 2 review</title>
+  <link rel="stylesheet" href="review.css">
+  
+</head>
+<body class="ch23-page">
+  <header class="review-bar">
+    <p class="crumb"><a href="index.html">Wave 2 review</a></p>
+    <h1>CH23 grid layout editor</h1>
+    <p class="lede">A preview editor for a D&D 5e full sheet: every block sits on a grid for a phone (4 columns), a laptop (12) or paper (12). Drag a block by its title, resize it by the edge; arrow keys move, Shift+arrows resize. Long text shrinks to fit, or ends with an ellipsis. This page is a small harness around the real editor, with sample block text — it is not connected to a live table.</p>
+    <div class="lookfor">
+      <h2>What to look for</h2>
+      <ul><li>Can you arrange the blocks comfortably on Phone, Laptop and Print?</li><li>Does the text in a tight card stay inside the card (shrinking, then “…”)?</li><li>On a phone, does drag and resize feel usable? Keyboard arrows are also worth a try.</li><li>“Save layout” on this page only shows the file; it will not write to your table.</li></ul>
+      <p class="setting">In the app the device setting <code>sheet_grid_ch23</code> is a <strong>preview, off by default</strong>, and only on D&amp;D 5e full sheets. Other rules systems are not wired yet. This page turns the preview on so the editor is already open.</p>
+    </div>
+  </header>
+  <main>
+    
+<p class="note">Sample 5e sheet blocks (made for this review; not a live character).</p>
+<div id="sheet-root">
+  <div class="bl1-body">
+    <section data-block="resources">Hit points 32 of 32. Hit dice 3d10. Rage 2 of 3.</section>
+    <section data-block="abilities">Strength 16 (+3), Dexterity 14 (+2), Constitution 15 (+2), Intelligence 8 (−1), Wisdom 12 (+1), Charisma 10 (+0). Athletics +5, Perception +3, Survival +3.</section>
+    <section data-block="defences">Armour class 14. Speed 30 feet. Proficiency bonus +2. Darkvision 60 feet.</section>
+    <section data-block="attacks">Greataxe +5, 1d12+3 slashing. Javelin +5, 1d6+3 piercing, 30/120 feet. Unarmed +5, 4 bludgeoning.</section>
+    <section data-block="spells">This character has no spell list. A long spell on another sheet shrinks to the card, and if even the smallest size is too long the card ends the text with an ellipsis so nothing runs past the edge.</section>
+    <section data-block="features">Rage. Reckless Attack. Danger Sense. Frenzy. Relentless. A long feature name and a paragraph of reminder text should still fit inside its card on the phone grid, or end with an ellipsis rather than overflow.</section>
+    <section data-block="inventory">Greataxe, two javelins, explorer’s pack, four javelins of leftover packing, 12 gp, a carved stone from home, a spare waterskin, and a very long inventory line that should shrink or ellipsize rather than spill out of the card.</section>
+    <section data-block="notes">Owes the ferryman three gold. Wants to find the missing mile-marker on the north road. The player’s private notes can run long; the card should not let them overflow.</section>
+  </div>
+</div>
+<p class="setting">Saved layout (this review page only)</p>
+<pre id="saved">(not saved yet)</pre>
+
+  </main>
+  <script type="module" src="ch23.js"></script>
+</body>
+</html>

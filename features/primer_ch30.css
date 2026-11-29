@@ -1,0 +1,13 @@
+/* post-3.199-CH CH30: two-minute lessons (Home card and a player's phone). */
+.primer-ch30-list li{margin:.3rem 0}
+.primer-ch30-lesson{border:1px solid var(--border,#8884);border-radius:.6rem;padding:.8rem 1rem;margin-top:.6rem;background:var(--surface-raised,transparent);color:var(--text,inherit)}
+.primer-ch30-progress{font-size:.85em;opacity:.8}
+.primer-ch30-say{font-size:1.05em;line-height:1.45}
+.primer-ch30-dice,.primer-ch30-choices{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.primer-ch30-die,.primer-ch30-choices button,.primer-ch30-roll{min-width:3rem;min-height:2.75rem}
+.primer-ch30-result{min-height:1.5em;font-weight:600}
+.primer-ch30-choices button[data-answer=right]{outline:2px solid var(--ok,#2a7)}
+.primer-ch30-choices button[data-answer=wrong]{outline:2px solid var(--warn,#c60)}
+.primer-ch30-player{position:fixed;inset:auto .5rem .5rem .5rem;z-index:60;max-height:80vh;overflow:auto;background:var(--surface-raised,#fff);color:var(--text,#111);border-radius:.8rem;padding:.6rem .8rem;box-shadow:0 4px 18px #0005}
+.primer-ch30-player__card+.primer-ch30-player__card{border-top:1px solid var(--border,#8884);margin-top:.5rem;padding-top:.5rem}
+@media (prefers-reduced-motion:no-preference){.primer-ch30-lesson{transition:opacity .15s}}
