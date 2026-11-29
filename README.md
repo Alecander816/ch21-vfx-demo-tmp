@@ -1,12 +1,9 @@
-# Temporary CH21 effect demo
+# CH21 effects look (temporary)
 
-Public static copy of the Fable Cosmos CH21 Effekseer look-review page (six spell effects over a 200-token map). It contains only the demo assets, not the Fable Cosmos repository.
+Public review page for Encounter Studio CH21 authored Effekseer effects.
 
-This repo is temporary and may be deleted after the owner finishes review.
+- **Look showcase (this is the front door):** https://alecander816.github.io/ch21-vfx-demo-tmp/
+  Large, centred effects on a short map, with buttons for each of the six cues, a loop toggle, and a dark/light background.
+- **Timing bench (the old page):** [bench.html](bench.html) — 200 tokens, 30×30 map. Manual mode does not start effects; auto mode spends several seconds on an empty baseline and many cues sit below the fold. Kept only for timing.
 
-Open [demo.html](demo.html) or:
-
-- [Overlay, manual](index.html?mode=overlay)
-- [Overlay, auto measure](index.html?mode=overlay&auto=6)
-- [Shared WebGL, manual](index.html?mode=shared)
-- [Shared WebGL, auto measure](index.html?mode=shared&auto=6)
+This repo holds demo assets only (runtime, six compiled effects, textures, the showcase and the bench). It is not the product source. Delete the repository after look review.

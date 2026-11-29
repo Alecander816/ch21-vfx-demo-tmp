@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CH21 effects look — Encounter Studio</title>
+  <link rel="stylesheet" href="showcase.css">
+  <script src="flag.js"></script>
+</head>
+<body class="theme-dark">
+  <header class="bar">
+    <h1>CH21 authored effects</h1>
+    <p class="lede">Large, centred playback of the six spell / aura / crit cues on a short map. This is a look-review page, not the 200-token timing bench (which never started effects in manual mode, and often drew them below the fold).</p>
+    <div class="controls" id="controls">
+      <button type="button" data-fx="fireball">Fireball</button>
+      <button type="button" data-fx="fireball_burst">Burst</button>
+      <button type="button" data-fx="heal">Heal</button>
+      <button type="button" data-fx="crit">Critical hit</button>
+      <button type="button" data-fx="aura">Aura</button>
+      <button type="button" data-fx="ward">Ward</button>
+      <label class="toggle"><input type="checkbox" id="loop"> <span>Loop</span></label>
+      <label class="toggle"><input type="checkbox" id="theme"> <span>Light background</span></label>
+      <button type="button" id="stop">Stop</button>
+    </div>
+    <p class="status" id="status">Loading the effect runtime…</p>
+  </header>
+  <div id="stage"><div id="viewport"><canvas id="map" data-squares="8" width="800" height="800">Map</canvas></div></div>
+  <p class="note">Temporary review page (demo assets only). <a href="bench.html">Open the 200-token timing bench</a>.</p>
+  <script type="module" src="showcase.js"></script>
+</body>
+</html>

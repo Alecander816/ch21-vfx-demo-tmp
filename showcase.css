@@ -1,0 +1,23 @@
+/* CH21 look-review showcase (temporary public Pages demo). */
+:root { --bar: #12141a; --ink: #f3efe6; --muted: #b7b0a3; --line: #2a2e38; --accent: #e8b86d; --btn: #1c2230; --btn-ink: #f3efe6; --stage: #0b0d12; }
+body.theme-light { --bar: #efe8dc; --ink: #1c1914; --muted: #5c564c; --line: #d9d0c2; --accent: #8a4b12; --btn: #fffaf2; --btn-ink: #1c1914; --stage: #d7cbb8; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font: 15px/1.4 "Segoe UI", system-ui, sans-serif; background: var(--stage); color: var(--ink); display: flex; flex-direction: column; }
+.bar { flex: 0 0 auto; background: var(--bar); border-bottom: 1px solid var(--line); padding: .7rem 1rem .85rem; }
+h1 { font-size: 1.15rem; margin: 0 0 .2rem; font-weight: 650; }
+.lede, .status, .note { margin: 0; color: var(--muted); }
+.lede { max-width: 48rem; }
+.controls { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 .45rem; align-items: center; }
+button, .toggle { appearance: none; border: 1px solid var(--line); background: var(--btn); color: var(--btn-ink); border-radius: .45rem; padding: .4rem .7rem; font: inherit; cursor: pointer; }
+button[aria-pressed="true"], button.playing, .toggle input:checked + span { outline: 2px solid var(--accent); }
+button:hover, .toggle:hover { border-color: var(--accent); }
+.toggle { display: inline-flex; align-items: center; gap: .35rem; }
+.toggle input { margin: 0; }
+#stage { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; position: relative; min-height: 22rem; padding: .4rem; }
+#viewport { position: relative; width: min(100%, calc(100dvh - 12.5rem)); aspect-ratio: 1 / 1; max-height: 100%; }
+#map { display: block; width: 100%; height: 100%; }
+.note { padding: .45rem 1rem .7rem; font-size: .85rem; }
+.note a { color: var(--accent); }
+.status[data-state="err"] { color: #e08a8a; }
+.status[data-state="ok"] { color: var(--accent); }

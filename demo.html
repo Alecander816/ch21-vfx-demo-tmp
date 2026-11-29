@@ -1,18 +1,32 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>CH21 effect demo</title>
-<style>
-body{font:16px/1.45 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;background:#111;color:#eee}
-a{color:#8ec8ff} li{margin:.4rem 0} .note{color:#bbb;font-size:.95rem}
-</style></head>
-<body>
-<h1>CH21 spell-effect demo</h1>
-<p>This page plays the six Effekseer effects (fireball travel and burst, heal bloom, crit sparkle, aura pulse, ward shield) over a 200-token map. Overlay is the default mode; shared draws into the map’s own WebGL context.</p>
-<ul>
-  <li><a href="index.html?mode=overlay">Overlay, manual</a></li>
-  <li><a href="index.html?mode=overlay&amp;auto=6">Overlay, auto measure (6s)</a> — JSON with baseline vs effects appears at the bottom.</li>
-  <li><a href="index.html?mode=shared">Shared WebGL, manual</a></li>
-  <li><a href="index.html?mode=shared&amp;auto=6">Shared WebGL, auto measure (6s)</a></li>
-</ul>
-<p class="note">Temporary review page with only the demo assets, not the Fable Cosmos source tree. Reduced motion keeps the stills. The device setting is forced on for this demo.</p>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CH21 effects look — Encounter Studio</title>
+  <link rel="stylesheet" href="showcase.css">
+  <script src="flag.js"></script>
+</head>
+<body class="theme-dark">
+  <header class="bar">
+    <h1>CH21 authored effects</h1>
+    <p class="lede">Large, centred playback of the six spell / aura / crit cues on a short map. This is a look-review page, not the 200-token timing bench (which never started effects in manual mode, and often drew them below the fold).</p>
+    <div class="controls" id="controls">
+      <button type="button" data-fx="fireball">Fireball</button>
+      <button type="button" data-fx="fireball_burst">Burst</button>
+      <button type="button" data-fx="heal">Heal</button>
+      <button type="button" data-fx="crit">Critical hit</button>
+      <button type="button" data-fx="aura">Aura</button>
+      <button type="button" data-fx="ward">Ward</button>
+      <label class="toggle"><input type="checkbox" id="loop"> <span>Loop</span></label>
+      <label class="toggle"><input type="checkbox" id="theme"> <span>Light background</span></label>
+      <button type="button" id="stop">Stop</button>
+    </div>
+    <p class="status" id="status">Loading the effect runtime…</p>
+  </header>
+  <div id="stage"><div id="viewport"><canvas id="map" data-squares="8" width="800" height="800">Map</canvas></div></div>
+  <p class="note">Temporary review page (demo assets only). <a href="bench.html">Open the 200-token timing bench</a>.</p>
+  <script type="module" src="showcase.js"></script>
+</body>
+</html>
