@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>CH21 effect demo</title>
+<style>
+body{font:16px/1.45 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;background:#111;color:#eee}
+a{color:#8ec8ff} li{margin:.4rem 0} .note{color:#bbb;font-size:.95rem}
+</style></head>
+<body>
+<h1>CH21 spell-effect demo</h1>
+<p>This page plays the six Effekseer effects (fireball travel and burst, heal bloom, crit sparkle, aura pulse, ward shield) over a 200-token map. Overlay is the default mode; shared draws into the map’s own WebGL context.</p>
+<ul>
+  <li><a href="index.html?mode=overlay">Overlay, manual</a></li>
+  <li><a href="index.html?mode=overlay&amp;auto=6">Overlay, auto measure (6s)</a> — JSON with baseline vs effects appears at the bottom.</li>
+  <li><a href="index.html?mode=shared">Shared WebGL, manual</a></li>
+  <li><a href="index.html?mode=shared&amp;auto=6">Shared WebGL, auto measure (6s)</a></li>
+</ul>
+<p class="note">Temporary review page with only the demo assets, not the Fable Cosmos source tree. Reduced motion keeps the stills. The device setting is forced on for this demo.</p>
+</body></html>
