@@ -1,33 +1,39 @@
-// post-3.199-CH CH22: three small animated cues on the player's phone, behind a device setting (off by default).
-//  - "Your turn": a gold pill that breathes for a few seconds when this seat's turn comes (the table's own
-//    'fc156:table-event' {kind:'turn'} signal).  The table already announces the turn, so the cue is hidden from screen readers.
-//  - "Drag your token": once per device, a fingertip carries a token across the map until the player touches the map or
-//    taps "Got it".
-//  - "Roll here": once per device, a die hops above the dice tray until the player opens it or taps "Got it".
-// The art is studio/web/art/cues_ch22/<cue>.lottie (dotLottie, written by devtools.cues_build_ch22) with a still SVG
-// beside it.  The player page runs no WebAssembly, so this file opens the .lottie zip itself and plays it with lottie-web's
-// light SVG player (vendor/lottie-web).  With the system's reduce-motion setting (or the app's own switch) the still is
-// shown instead and nothing moves.  The words come from the locale, never from the art.  Nothing here changes the table.
-import {el} from '../review/stubs.js';
-import {on} from '../review/stubs.js';
-import {t} from '../review/stubs.js';
+// post-3.199-CH CH22: a small animated "Your turn" banner on the player's phone, behind a device setting
+// (off by default).  A gold pill breathes for a few seconds when this seat's turn comes (the table's own
+// 'fc156:table-event' {kind:'turn'} signal) and is anchored to the play surface (#map), not the viewport, so
+// it sits on the map even when the phone is a framed mock on a review page.  The table already announces the
+// turn, so the cue is hidden from screen readers.  First-run drag and dice-tray hints were dropped: the tray
+// is already labelled, and the drag hint was too obvious for the layout.
+// The art is studio/web/art/cues_ch22/turn_banner.lottie (dotLottie, written by devtools.cues_build_ch22) with a
+// still SVG beside it.  The player page runs no WebAssembly, so this file opens the .lottie zip itself and plays
+// it with lottie-web's light SVG player (vendor/lottie-web).  With the system's reduce-motion setting (or the
+// app's own switch) the still is shown instead and nothing moves.  The words come from the locale, never from
+// the art.  Nothing here changes the table.
+import {el} from '../core/el.js';
+import {on} from './live_hooks3127.js';
+import {t} from './t158.js';
 
 export const ENABLED_KEY='fc156.cues_ch22.enabled';
-export const SEEN_KEY='fc156.cues_ch22.seen';
-export const ART=new URL('../art/cues_ch22/', import.meta.url).href;
-export const PLAYER=new URL('../vendor/lottie-web/lottie_light.min.js', import.meta.url).href;
-export const CUES=Object.freeze(['turn_banner','drag_hint','dice_hint']);
+export const ART='/art/cues_ch22/';
+export const PLAYER='/vendor/lottie-web/lottie_light.min.js';
+export const CUES=Object.freeze(['turn_banner']);
 export const TURN_MS=4000;
-// Where the dice tray stands on the player page (first visible one wins); the map is #map.
-export const DICE_TARGETS=Object.freeze(['[data-dice-tray]','#by18-tray','.dice3111','button[aria-label^="Roll"]']);
 
 const store=()=>{try{return globalThis.localStorage;}catch{return null;}};
 /** The device setting (settings156 group cues_ch22).  @param {Storage|null} [s] */
 export function enabled(s=store()){try{return JSON.parse(s?.getItem(ENABLED_KEY)||'false')===true;}catch{return false;}}
-/** @param {Storage|null} [s] @returns {Record<string, boolean>} */
-export function seen(s=store()){try{const v=JSON.parse(s?.getItem(SEEN_KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch{return {};}}
-function markSeen(cue,s=store()){const v=seen(s);v[cue]=true;try{s?.setItem(SEEN_KEY,JSON.stringify(v));}catch{/* private mode: shows again next time */}}
 export const reduced=()=>globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.reducedMotion==='true';
+function visible(node){if(!node||!node.isConnected)return false;const r=node.getBoundingClientRect();return r.width>0&&r.height>0;}
+/** The map / play surface the turn banner is anchored to (not the viewport). */
+export function playSurface(){
+ const map=document.getElementById('map');
+ if(visible(map))return map;
+ for(const sel of ['[data-play-surface]','[data-effects158-map]','#viewport']){
+  const n=document.querySelector(sel);
+  if(visible(n))return n;
+ }
+ return map||document.querySelector('[data-play-surface],[data-effects158-map],#viewport')||null;
+}
 
 // ---- dotLottie: a zip with manifest.json and animations/<id>.json (stored or deflated) ------------------------------------
 async function inflate(bytes){
@@ -76,19 +82,27 @@ function animationOf(cue){
 }
 
 // ---- showing a cue ------------------------------------------------------------------------------------------------------
-(()=>{if(typeof document==='undefined'||document.querySelector('link[data-ch22-css]'))return;
- const link=document.createElement('link');link.rel='stylesheet';link.dataset.ch22Css='1';link.href=new URL('./cues_ch22.css', import.meta.url).href;document.head.append(link);})();
-const live=new Map();   // cue -> {node, anim, done()}
+(()=>{if(typeof document==='undefined'||document.querySelector('link[href="/features/cues_ch22.css"]'))return;
+ const link=document.createElement('link');link.rel='stylesheet';link.href='/features/cues_ch22.css';document.head.append(link);})();
+const live=new Map();   // cue -> {node, anim, anchor}
 function still(cue){const img=el('img',null,'ch22-art');img.src=ART+cue+'.svg';img.alt='';img.setAttribute('aria-hidden','true');return img;}
 function place(node,anchor){
- if(!anchor)return;
- const r=anchor.getBoundingClientRect(),vw=globalThis.innerWidth||360;
- node.style.left=Math.max(8,Math.min(vw-node.offsetWidth-8,r.left+r.width/2-node.offsetWidth/2))+'px';
- // a large anchor (the map) gets the hint in its middle; a small one (the dice tray) gets it just above
- const top=r.height>(globalThis.innerHeight||640)/2?r.top+r.height/2-node.offsetHeight/2:r.top-node.offsetHeight-8;
- node.style.top=Math.max(8,top)+'px';
+ if(!anchor||!node)return;
+ const r=anchor.getBoundingClientRect(),w=node.offsetWidth,h=node.offsetHeight;
+ // top-centre of the play surface, clamped inside it (viewport-fixed coordinates from the surface's box)
+ const left=r.left+r.width/2-w/2, top=r.top+8;
+ node.style.left=Math.max(r.left+4,Math.min(r.right-w-4,left))+'px';
+ node.style.top=Math.max(r.top+4,Math.min(Math.max(r.top+4,r.bottom-h-4),top))+'px';
 }
-/** Show one cue; resolves with {mode: 'animated'|'still', node}.  `text` is already translated. */
+let placeHook=null;
+function trackPlace(){
+ if(placeHook)return;
+ placeHook=()=>{for(const x of live.values())place(x.node,x.anchor);};
+ addEventListener('scroll',placeHook,true);
+ addEventListener('resize',placeHook);
+}
+/** Show one cue; resolves with {mode: 'animated'|'still', node}.  `text` is already translated.
+ *  The turn banner defaults to the play surface when no anchor is given. */
 export async function show(cue,{text='',anchor=null,dismiss=null,loop=true}={}){
  if(!CUES.includes(cue))throw new Error('unknown cue');
  hide(cue);
@@ -98,7 +112,8 @@ export async function show(cue,{text='',anchor=null,dismiss=null,loop=true}={}){
  if(cue==='turn_banner')node.setAttribute('aria-hidden','true');
  else{node.setAttribute('role','note');if(dismiss){const b=el('button',t('Got it'),'ch22-dismiss');b.type='button';b.addEventListener('click',dismiss);node.append(b);}}
  document.body.append(node);
- const entry={node,anim:null};live.set(cue,entry);
+ const at=anchor||(cue==='turn_banner'?playSurface():null);
+ const entry={node,anim:null,anchor:at};live.set(cue,entry);
  let mode='still';
  if(!reduced()){
   try{
@@ -110,42 +125,28 @@ export async function show(cue,{text='',anchor=null,dismiss=null,loop=true}={}){
  }
  if(mode==='still')art.append(still(cue));
  node.dataset.mode=mode;
- place(node,anchor);
+ place(node,at);
+ if(at)trackPlace();
  return {mode,node};
 }
 export function hide(cue){const x=live.get(cue);if(!x)return false;live.delete(cue);try{x.anim?.destroy();}catch{/* already gone */}x.node.remove();return true;}
 export function active(){return [...live.keys()];}
 
-// ---- when each cue shows ------------------------------------------------------------------------------------------------
+// ---- when the banner shows ----------------------------------------------------------------------------------------------
 let turnTimer=null;
 export function turn(){
  if(!enabled())return null;
  clearTimeout(turnTimer);
- const shown=show('turn_banner',{text:t('Your turn'),loop:true});
+ const shown=show('turn_banner',{text:t('Your turn'),loop:true,anchor:playSurface()});
  turnTimer=setTimeout(()=>hide('turn_banner'),TURN_MS);
  return shown;
 }
-function visible(node){if(!node||!node.isConnected)return false;const r=node.getBoundingClientRect();return r.width>0&&r.height>0;}
-export function diceTarget(){for(const sel of DICE_TARGETS){for(const n of document.querySelectorAll(sel))if(visible(n))return n;}return null;}
-function once(cue,anchor,text,s=store()){
- if(live.has(cue)||seen(s)[cue])return null;
- const done=()=>{markSeen(cue,s);hide(cue);anchor.removeEventListener('pointerdown',done);anchor.removeEventListener('click',done);};
- anchor.addEventListener('pointerdown',done,{once:true});anchor.addEventListener('click',done,{once:true});
- return show(cue,{text,anchor,dismiss:done});
-}
-/** Look for the map and the dice tray and show the first-run hints that are due.  Returns the cues started. */
-export function hints(s=store()){
- if(!enabled(s))return [];
- const started=[];
- const map=document.getElementById('map');
- if(visible(map)&&once('drag_hint',map,t('Drag your token to move'),s))started.push('drag_hint');
- else{const dice=diceTarget();if(dice&&once('dice_hint',dice,t('Roll your dice here'),s))started.push('dice_hint');}
- return started;
-}
+/** Kept as a no-op: first-run drag and dice-tray hints were removed. */
+export function hints(s=store()){return [];}
 
 if(typeof window!=='undefined'&&!globalThis.__ES_CUES_CH22_TEST__){
  window.addEventListener('fc156:table-event',e=>{if(e.detail?.kind==='turn')turn();});
  on('render',()=>{try{hints();}catch(e){console.warn('cue ch22 hints',e);}});
  on('clear',()=>{for(const c of active())hide(c);});
 }
-window.EncounterStudioCuesCh22=Object.freeze({show,hide,turn,hints,enabled});
+window.EncounterStudioCuesCh22=Object.freeze({show,hide,turn,hints,enabled,playSurface});
